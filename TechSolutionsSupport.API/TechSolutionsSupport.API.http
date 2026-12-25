@@ -1,0 +1,6 @@
+@TechSolutionsSupport.API_HostAddress = http://localhost:5122
+
+GET {{TechSolutionsSupport.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
