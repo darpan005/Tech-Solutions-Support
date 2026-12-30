@@ -13,3 +13,5 @@ secrets.json
 # Build files
 bin/
 obj/
+
+**/appsettings.json
