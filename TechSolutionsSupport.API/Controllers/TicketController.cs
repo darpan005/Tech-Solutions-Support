@@ -258,4 +258,17 @@ public class TicketsController : ControllerBase
 
         return Ok(tickets);
     }
+
+    //Customer Get Dashboard
+    [HttpGet("dashboard")]
+    public async Task<IActionResult> GetCustomerDashboard()
+    {
+        var userId = Guid.Parse(
+            User.FindFirstValue(ClaimTypes.NameIdentifier)!
+        );
+
+        var dashboard = await _ticketService.GetCustomerDashboardAsync(userId);
+
+        return Ok(dashboard);
+    }
 }

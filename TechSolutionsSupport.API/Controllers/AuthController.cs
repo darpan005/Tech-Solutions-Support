@@ -62,7 +62,15 @@ public class AuthController : ControllerBase
             return BadRequest(result.Errors);
         }
 
-        await _userManager.AddToRoleAsync(user, "Customer");
+        var roleResult = await _userManager.AddToRoleAsync(
+                             user, "Customer"
+                            );
+
+        if (!roleResult.Succeeded)
+        {
+            await _userManager.DeleteAsync(user);
+            return BadRequest(roleResult.Errors);
+        }
 
         return Ok(new
         {
@@ -80,14 +88,15 @@ public class AuthController : ControllerBase
     {
         //Find user by Email
         var user = await _userManager.FindByEmailAsync(dto.Email);
-        if(user == null)
+        if (user == null)
         {
             return Unauthorized("Invalid Email or Password");
         }
 
         //Check Password
         var isPasswordValid = await _userManager.CheckPasswordAsync(user, dto.Password);
-        if(!isPasswordValid){
+        if (!isPasswordValid)
+        {
             return Unauthorized("Invalid Email or Password");
         }
 

@@ -7,6 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using TechSolutionsSupport.API.Services;
 using TechSolutionsSupport.API.Interfaces;
+using TechSolutionsSupport.API.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -51,7 +52,9 @@ builder.Services.AddAuthentication(options =>
 
         IssuerSigningKey = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(secretKey!)
-        )
+        ),
+
+        ClockSkew = TimeSpan.Zero
     };
 });
 
@@ -61,6 +64,8 @@ builder.Services.AddControllers();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+app.UseMiddleware<GlobalExceptionMiddleware>();
 
 using (var scope = app.Services.CreateAsyncScope())
 {
@@ -136,6 +141,11 @@ using (var scope = app.Services.CreateAsyncScope())
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+// app.MapGet("/test-error", () =>
+// {
+//     throw new Exception("Testing error logging");
+// });
 
 app.MapControllers();
 

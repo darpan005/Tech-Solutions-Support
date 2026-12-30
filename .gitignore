@@ -1,9 +1,15 @@
-bin/
-obj/
-.vs/
-.idea/
-*.user
-*.suo
+# Configuration secrets
+appsettings.json
+appsettings.Development.json
+
+# Uploaded user files
+TechSolutionsSupport.API/Attachments/
+
+# Local secrets
+secrets.json
 .env
 .env.*
-appsettings.Development.json
+
+# Build files
+bin/
+obj/

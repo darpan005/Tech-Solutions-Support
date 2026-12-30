@@ -18,7 +18,10 @@ public interface ITicketService
 
     Task<bool> AssignTicketAsync(Guid ticketId, Guid agentId, Guid adminId);
 
-    Task<List<Ticket>> GetAssignedTicketsAsync(Guid agentId);
+    Task<PaginationResponseDto<Ticket>> GetAssignedTicketsAsync(
+    Guid agentId,
+    int page,
+    int pageSize);
 
     Task<Ticket?> GetAssignedTicketByIdAsync(Guid ticketId, Guid agentId);
 
@@ -40,17 +43,27 @@ public interface ITicketService
 
     Task<List<TicketHistory>> GetTicketHistoryAsync(Guid ticketId, Guid userId);
 
-    Task<List<Ticket>> GetAllTicketsAsync();
+    Task<PaginationResponseDto<Ticket>> GetAllTicketsAsync(
+    int page,
+    int pageSize);
 
     Task<List<AdminUserResponseDto>> GetAllCustomersAsync();
 
     Task<List<AdminUserResponseDto>> GetAllAgentsAsync();
 
-    Task<List<Ticket>> GetUnassignedTicketsAsync();
+    Task<PaginationResponseDto<Ticket>> GetUnassignedTicketsAsync(
+    int page,
+    int pageSize);
 
     Task<bool> UpdateUserStatusAsync(Guid userId, bool isActive);
 
-    Task<List<Ticket>> GetFilteredTicketsAsync(string? search, string? status, string? priority, Guid? agentId);
+    Task<PaginationResponseDto<Ticket>> GetFilteredTicketsAsync(
+       string? search,
+       string? status,
+       string? priority,
+       Guid? agentId,
+       int page,
+       int pageSize);
 
     Task<bool> ReopenTicketAsync(Guid ticketId, Guid customerId, string reason);
 
@@ -58,10 +71,23 @@ public interface ITicketService
 
     Task<List<Ticket>> SearchMyTicketsAsync(Guid customerId, string search);
 
-    Task<List<Ticket>> FilterMyTicketsAsync(Guid customerId,string? status,string? priority);
+    Task<List<Ticket>> FilterMyTicketsAsync(Guid customerId, string? status, string? priority);
 
     Task<List<Ticket>> SortMyTicketsAsync(Guid customerId, string sortBy, string sortOrder);
 
-    Task<PaginationResponseDto<Ticket>> GetMyTicketsPaginatedAsync(Guid customerId,int page,int pageSize);
-    
+    Task<PaginationResponseDto<Ticket>> GetMyTicketsPaginatedAsync(Guid customerId, int page, int pageSize);
+
+    Task<AdminDashboardDto> GetAdminDashboardDtoAsync();
+
+    Task<AgentDashboardDto> GetAgentDashboardAsync(Guid agentId);
+
+    Task<CustomerDashboardDto> GetCustomerDashboardAsync(Guid customerId);
+
+    Task<List<TicketReportDto>> GetTicketStatusReportAsync();
+
+    Task<List<TicketReportDto>> GetTicketPriorityReportAsync();
+
+    Task<List<AgentPerformanceReportDto>> GetAgentPerformanceReportAsync();
+
+
 }

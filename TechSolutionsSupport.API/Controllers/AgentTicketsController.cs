@@ -18,18 +18,23 @@ public class AgentTicketsController : ControllerBase
         _ticketService = ticketService;
     }
 
-
-    //Get Tickets Assigned to Agents
+    // Get Tickets Assigned to Agent
     [HttpGet("my-tickets")]
-    public async Task<IActionResult> GetMyAssignedTickets()
+    public async Task<IActionResult> GetMyAssignedTickets(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         if (!Guid.TryParse(userId, out var agentId))
         {
             return Unauthorized();
         }
 
-        var tickets = await _ticketService.GetAssignedTicketsAsync(agentId);
+        var tickets = await _ticketService.GetAssignedTicketsAsync(
+            agentId,
+            page,
+            pageSize);
 
         return Ok(tickets);
     }
@@ -68,12 +73,12 @@ public class AgentTicketsController : ControllerBase
     public async Task<IActionResult> UpdateTicketStatus(Guid ticketId, UpdateTicketStatusDto dto)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if(!Guid.TryParse(userId, out var agentId))
+        if (!Guid.TryParse(userId, out var agentId))
         {
             return Unauthorized();
         }
 
-        var isUpdated = await _ticketService.UpdateTicketStatusAsync(ticketId,agentId, dto.Status);
+        var isUpdated = await _ticketService.UpdateTicketStatusAsync(ticketId, agentId, dto.Status);
         if (!isUpdated)
         {
             return NotFound(new
@@ -91,15 +96,15 @@ public class AgentTicketsController : ControllerBase
 
     //Agent Resolve Ticket
     [HttpPatch("{ticketId:guid}/resolve")]
-    public async Task<IActionResult> ResolveTicket(Guid ticketId,ResolvedTicketDto dto)
+    public async Task<IActionResult> ResolveTicket(Guid ticketId, ResolvedTicketDto dto)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if(!Guid.TryParse(userId, out var agentId))
+        if (!Guid.TryParse(userId, out var agentId))
         {
             return Unauthorized();
         }
 
-        var isResolved = await _ticketService.ResolveTicketAsync(ticketId,agentId, dto.ResolutionMessage);
+        var isResolved = await _ticketService.ResolveTicketAsync(ticketId, agentId, dto.ResolutionMessage);
         if (!isResolved)
         {
             return NotFound(new
@@ -110,41 +115,54 @@ public class AgentTicketsController : ControllerBase
 
         return Ok(new
         {
-            message ="Ticket resolved"
+            message = "Ticket resolved"
         });
     }
 
 
     //Agent Take Note from Ticket
     [HttpPost("{ticketId:guid}/notes")]
-public async Task<IActionResult> AddInternalNote(
+    public async Task<IActionResult> AddInternalNote(
     Guid ticketId,
     AddInternalNoteDto dto)
-{
-    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-    if (!Guid.TryParse(userId, out var agentId))
     {
-        return Unauthorized();
-    }
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-    var isAdded = await _ticketService.AddInternalNoteAsync(
-        ticketId,
-        agentId,
-        dto.Note
-    );
-
-    if (!isAdded)
-    {
-        return NotFound(new
+        if (!Guid.TryParse(userId, out var agentId))
         {
-            message = "Ticket not found or not assigned to you."
+            return Unauthorized();
+        }
+
+        var isAdded = await _ticketService.AddInternalNoteAsync(
+            ticketId,
+            agentId,
+            dto.Note
+        );
+
+        if (!isAdded)
+        {
+            return NotFound(new
+            {
+                message = "Ticket not found or not assigned to you."
+            });
+        }
+
+        return Ok(new
+        {
+            message = "Internal note added successfully!"
         });
     }
 
-    return Ok(new
+    //Agent Get Dashboard
+    [HttpGet("dashboard")]
+    public async Task<IActionResult> GetAgentDashboard()
     {
-        message = "Internal note added successfully!"
-    });
-}
+        var userId = Guid.Parse(
+            User.FindFirstValue(ClaimTypes.NameIdentifier)!
+        );
+
+        var dashboard = await _ticketService.GetAgentDashboardAsync(userId);
+
+        return Ok(dashboard);
+    }
 }

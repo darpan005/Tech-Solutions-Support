@@ -272,6 +272,16 @@ namespace TechSolutionsSupport.API.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AssignedAgentId");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("Priority");
+
+                    b.HasIndex("Status");
+
                     b.ToTable("Tickets");
                 });
 

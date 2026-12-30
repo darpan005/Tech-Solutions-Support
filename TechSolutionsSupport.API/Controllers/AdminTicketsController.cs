@@ -56,23 +56,61 @@ public class AdminTicketController : ControllerBase
     //Admin Get All Tickets
     [HttpGet]
     public async Task<IActionResult> GetAllTickets(
-            [FromQuery] string? search,
-            [FromQuery] string? status,
-            [FromQuery] string? priority,
-            [FromQuery] Guid? agentId
-            )
+       [FromQuery] string? search,
+       [FromQuery] string? status,
+       [FromQuery] string? priority,
+       [FromQuery] Guid? agentId,
+       [FromQuery] int page = 1,
+       [FromQuery] int pageSize = 10)
     {
-        var tickets = await _ticketService.GetFilteredTicketsAsync(search, status, priority, agentId);
+        var tickets = await _ticketService.GetFilteredTicketsAsync(
+            search,
+            status,
+            priority,
+            agentId,
+            page,
+            pageSize);
 
         return Ok(tickets);
     }
 
     // Get Unassigned Tickets
     [HttpGet("unassigned")]
-    public async Task<IActionResult> GetUnassignedTickets()
+    public async Task<IActionResult> GetUnassignedTickets(
+    [FromQuery] int page = 1,
+    [FromQuery] int pageSize = 10)
     {
-        var tickets = await _ticketService.GetUnassignedTicketsAsync();
+        var tickets = await _ticketService.GetUnassignedTicketsAsync(
+            page,
+            pageSize);
 
         return Ok(tickets);
+    }
+
+    //Admin Get Dashboard
+    [HttpGet("dashboard")]
+    public async Task<IActionResult> GetAdminDashboard()
+    {
+        var dashboard = await _ticketService.GetAdminDashboardDtoAsync();
+
+        return Ok(dashboard);
+    }
+
+    //Get Report by status
+    [HttpGet("reports/status")]
+    public async Task<IActionResult> GetTicketStatusReport()
+    {
+        var report = await _ticketService.GetTicketStatusReportAsync();
+
+        return Ok(report);
+    }
+
+    //Get Report by Priority
+    [HttpGet("reports/priority")]
+    public async Task<IActionResult> GetTicketPriorityReport()
+    {
+        var report = await _ticketService.GetTicketPriorityReportAsync();
+
+        return Ok(report);
     }
 }

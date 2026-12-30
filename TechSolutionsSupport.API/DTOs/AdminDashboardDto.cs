@@ -19,5 +19,4 @@ public class AdminDashboardDto
     public int TotalCustomers { get; set; }
 
     public int TotalAgents { get; set; }
-    
 }
