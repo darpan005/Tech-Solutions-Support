@@ -1,0 +1,141 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f7fb;
+  color: #152640;
+  font:
+    15px/1.55 "Segoe UI",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 14px;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin: 7px 0;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+p,
+em {
+  color: #586981;
+  white-space: pre-wrap;
+}
+em {
+  display: block;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+}
+a,
+summary,
+small {
+  color: #245ad5;
+  font-weight: 650;
+}
+small {
+  letter-spacing: 0.08em;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  border-radius: 9px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button,
+strong,
+.row,
+header,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  background: #265ce3;
+  color: white;
+  font-weight: 600;
+  border: 0;
+  padding: 11px 17px;
+  justify-content: center;
+  transition: background 0.18s;
+}
+button:hover {
+  background: #1545ba;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button svg {
+  width: 18px;
+  height: 18px;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  background: white;
+  color: #182941;
+  border: 1px solid #ccd5e3;
+  padding: 11px 12px;
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+:focus-visible {
+  outline: 3px solid #75abff;
+  outline-offset: 2px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+label > * {
+  font-weight: 400;
+}
+form {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0;
+}
+form p {
+  font-size: 14px;
+  margin: 0;
+}
+[role="alert"] {
+  color: #a22537;
+}
+[role="status"] {
+  color: #076953;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+strong svg {
+  color: #7be7de;
+  width: 30px;
+  height: 30px;
+}
