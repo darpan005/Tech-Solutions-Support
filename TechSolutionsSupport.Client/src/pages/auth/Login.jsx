@@ -1,10 +1,19 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Headset, Check, ArrowRight, MessageSquareText } from "lucide-react";
+import {
+  Headset,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  Mail,
+  LockKeyhole,
+} from "lucide-react";
+import Coast from "../Coast";
 import api, { explain } from "../../services/api";
 import { loginUser } from "../../services/authServices";
 export default function Login({ register, login, notice }) {
   const [error, setError] = useState("");
+  const [visible, show] = useState(false);
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -33,21 +42,17 @@ export default function Login({ register, login, notice }) {
         <strong>
           <Headset /> TechSolutions
         </strong>
-        <div className="art" aria-hidden="true">
-          <div className="sheet">
-            <MessageSquareText size={42} />
-            <i />
-            <i />
-            <i />
-          </div>
-          <b>
-            <Check size={48} />
-          </b>
+        <div className="intro">
+          <h1>
+            Find your way
+            <br />
+            to a <span>solution.</span>
+          </h1>
+          <p>
+            From first question to final fix, follow every update in one place.
+          </p>
         </div>
-        <div>
-          <h1>Support in one place.</h1>
-          <p>Track requests, share files and follow every reply.</p>
-        </div>
+        <Coast />
       </section>
       <form onSubmit={submit} className="login">
         <small>SUPPORT PORTAL</small>
@@ -70,23 +75,37 @@ export default function Login({ register, login, notice }) {
         )}
         <label>
           Email address
-          <input
-            type="email"
-            name="email"
-            required
-            autoComplete="username"
-            placeholder="you@example.com"
-          />
+          <span className="field">
+            <Mail />
+            <input
+              type="email"
+              name="email"
+              required
+              autoComplete="username"
+              placeholder="you@example.com"
+            />
+          </span>
         </label>
         <label>
           Password
-          <input
-            type="password"
-            name="password"
-            autoComplete={register ? "new-password" : "current-password"}
-            required
-            minLength={register ? 8 : 1}
-          />
+          <span className="field">
+            <LockKeyhole />
+            <input
+              placeholder="Enter your password"
+              type={visible ? "text" : "password"}
+              name="password"
+              autoComplete={register ? "new-password" : "current-password"}
+              required
+              minLength={register ? 8 : 1}
+            />
+            <button
+              type="button"
+              aria-label={visible ? "Hide password" : "Show password"}
+              onClick={() => show(!visible)}
+            >
+              {visible ? <EyeOff /> : <Eye />}
+            </button>
+          </span>
         </label>
         {register && (
           <>

@@ -6,69 +6,10 @@
 }
 .cover,
 aside {
-  background: #102753;
+  background: #104846;
   color: white;
   display: flex;
   flex-direction: column;
-}
-.cover {
-  justify-content: space-between;
-  padding: 9%;
-  background:
-    radial-gradient(circle at 50% 45%, #2758ba, transparent 56%),
-    linear-gradient(155deg, #0b214a, #153b88);
-  overflow: hidden;
-}
-.cover p {
-  color: #cbdcff;
-  font-size: 17px;
-}
-.art {
-  width: min(27vw, 350px);
-  aspect-ratio: 1;
-  margin: 40px auto;
-  position: relative;
-  border-radius: 50%;
-  border: 1px solid #ffffff33;
-  box-shadow:
-    0 0 0 45px #ffffff07,
-    0 0 0 90px #ffffff05;
-}
-.sheet {
-  position: absolute;
-  inset: 15% 21%;
-  background: linear-gradient(140deg, white, #cddfff);
-  border-radius: 12%;
-  padding: 10%;
-  transform: rotate(-12deg);
-  box-shadow:
-    18px 16px #6fa2fc,
-    33px 32px #3977e9,
-    20px 35px 55px #07184366;
-  color: #285ade;
-}
-.sheet i {
-  display: block;
-  background: #9cb7ea;
-  height: 6%;
-  border-radius: 10px;
-  margin: 12% 0;
-}
-.sheet i:last-child {
-  width: 60%;
-}
-.art b {
-  position: absolute;
-  bottom: 10%;
-  right: 4%;
-  background: #70ead4;
-  color: #124267;
-  width: 28%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  box-shadow: 0 10px 25px #052f7955;
 }
 .login {
   align-self: center;
@@ -106,7 +47,7 @@ aside button {
 }
 aside .active,
 aside button:hover {
-  background: #284677;
+  background: #256561;
   color: white;
 }
 footer {
@@ -140,12 +81,12 @@ header {
 }
 .light {
   background: #fff;
-  color: #2856aa;
+  color: #10675e;
   border: 1px solid #d5dfee;
 }
 .light:hover,
 .ticket:hover {
-  background: #eff5ff;
+  background: #e8f6f1;
 }
 .desk section {
   background: white;
@@ -175,7 +116,7 @@ header {
 .metrics b {
   display: block;
   font-size: 28px;
-  color: #153877;
+  color: #134642;
 }
 .grid {
   grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
@@ -213,7 +154,7 @@ article {
   letter-spacing: 0;
   border-radius: 7px;
   padding: 4px 9px;
-  color: #2856aa;
+  color: #10675e;
   background: #edf4ff;
 }
 .ticket [data-tag="Resolved"],
@@ -304,5 +245,208 @@ details {
   }
   .login {
     margin-top: 32px;
+  }
+}
+.auth {
+  background: #fafbf7;
+  grid-template-columns: 50% 50%;
+  padding: 16px;
+}
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: clamp(30px, 4vw, 74px);
+  min-height: 680px;
+}
+.coast {
+  position: absolute;
+  width: 100%;
+  height: 59%;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+}
+.intro {
+  margin-top: clamp(28px, 5vh, 90px);
+}
+.intro h1 {
+  font-size: clamp(46px, 4.55vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+.intro span {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #ffe0a1;
+}
+.intro p {
+  color: #def1ed;
+  font-size: 17px;
+  max-width: 355px;
+  margin-top: 20px;
+}
+strong svg {
+  background: #ffdf9d;
+  color: #104846;
+  border-radius: 12px;
+  padding: 7px;
+  width: 39px;
+  height: 39px;
+}
+.login small,
+header small {
+  letter-spacing: 0.17em;
+  font-size: 11px;
+}
+.login small:before,
+header small:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  margin-right: 10px;
+}
+.login > button {
+  box-shadow: 0 6px 15px #07594b20;
+  margin-top: 5px;
+}
+.login h1 {
+  font-size: clamp(32px, 3vw, 46px);
+}
+.field {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.field > svg {
+  position: absolute;
+  left: 15px;
+  color: #637c79;
+  width: 18px;
+  pointer-events: none;
+}
+.field input {
+  padding-inline: 44px;
+}
+.field button {
+  position: absolute;
+  right: 0;
+  background: transparent;
+  color: #426863;
+}
+.auth input {
+  border-color: #cbdad5;
+  font-size: 16px;
+}
+.desk section {
+  box-shadow: 0 5px 20px #103e3610;
+  border-color: #dfeae6;
+}
+.metric {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  background: white;
+  padding: 16px;
+  border: 1px solid #dfeae6;
+  color: #193e3d;
+  border-radius: 16px;
+  min-width: 0;
+}
+.metric b {
+  font-size: 29px;
+  grid-row: 1;
+  line-height: 1.2;
+}
+.metric svg {
+  color: #09786c;
+}
+.metric:nth-child(3n) svg {
+  color: #ad5c17;
+}
+.metric span {
+  grid-column: 1/-1;
+  font-size: 13px;
+  font-weight: 500;
+}
+button.metric:hover {
+  background: #e2f3ed;
+  border-color: #62aea1;
+}
+.metric[aria-pressed="true"] {
+  background: #104846;
+  color: white;
+}
+.metric[aria-pressed="true"] svg {
+  color: #ffdf9d;
+}
+.ticket span {
+  border-left: 3px solid #74c1ae;
+  padding-left: 12px;
+}
+article {
+  border-left: 2px solid #9ed4c4;
+  padding-left: 16px;
+}
+progress {
+  accent-color: #08756a;
+}
+[role="status"] {
+  background: #dbf4eb;
+  padding: 13px;
+  border-radius: 12px;
+}
+@media (min-width: 1051px) {
+  aside {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: auto;
+    background: linear-gradient(165deg, #104846, #072f31);
+  }
+  aside strong {
+    font-size: 19px;
+  }
+  nav {
+    display: grid;
+    gap: 8px;
+  }
+  footer {
+    border-top: 1px solid #ffffff30;
+    padding-top: 20px;
+  }
+}
+@media (max-width: 740px) {
+  .auth {
+    padding: 10px;
+  }
+  .cover {
+    min-height: 148px;
+    padding: 21px;
+    border-radius: 18px;
+  }
+  .coast {
+    height: 100%;
+    width: 245px;
+    left: auto;
+    right: 0;
+    mask-image: linear-gradient(90deg, transparent, #000 55%);
+  }
+  .cover strong {
+    font-size: 18px;
+  }
+  .login {
+    width: min(92%, 430px);
+    gap: 17px;
+  }
+  .login h1 {
+    margin-bottom: -8px;
   }
 }

@@ -3,8 +3,8 @@
 }
 body {
   margin: 0;
-  background: #f4f7fb;
-  color: #152640;
+  background: #f2f7f5;
+  color: #122f32;
   font:
     15px/1.55 "Segoe UI",
     sans-serif;
@@ -40,7 +40,7 @@ em {
 a,
 summary,
 small {
-  color: #245ad5;
+  color: #096a60;
   font-weight: 650;
 }
 small {
@@ -70,7 +70,7 @@ header,
   gap: 10px;
 }
 button {
-  background: #265ce3;
+  background: #08756a;
   color: white;
   font-weight: 600;
   border: 0;
@@ -79,7 +79,7 @@ button {
   transition: background 0.18s;
 }
 button:hover {
-  background: #1545ba;
+  background: #04564f;
 }
 button:disabled {
   opacity: 0.55;
@@ -103,7 +103,7 @@ textarea {
   min-height: 100px;
 }
 :focus-visible {
-  outline: 3px solid #75abff;
+  outline: 3px solid #48bfac;
   outline-offset: 2px;
 }
 label {

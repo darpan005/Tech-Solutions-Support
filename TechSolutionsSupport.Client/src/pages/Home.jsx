@@ -1,3 +1,12 @@
+import {
+  CircleDot,
+  Clock3,
+  CircleCheckBig,
+  Archive,
+  Inbox,
+  Timer,
+  UserRound,
+} from "lucide-react";
 import { useState, useEffect } from "react";
 import {
   Headset,
@@ -226,22 +235,65 @@ function Queue({ rows, stats, agents, customers, admin, open }) {
   return (
     <>
       <div className="metrics">
-        {Object.entries(stats).map(([key, value]) => (
-          <section key={key}>
-            {key
-              .replace(/Tickets$/, "")
-              .replace(/[A-Z]/g, (m) => " " + m)
-              .trim()}
-            <b>{value}</b>
-          </section>
-        ))}
+        {Object.entries(stats).map(([key, value]) => {
+          const label = key
+            .replace(/Tickets$/, "")
+            .replace(/[A-Z]/g, (m) => " " + m)
+            .trim();
+          const Icon =
+            {
+              Open: CircleDot,
+              "In Progress": Timer,
+              "Waiting For Customer": Clock3,
+              Resolved: CircleCheckBig,
+              Closed: Archive,
+              Unassigned: UserRound,
+            }[label] || Inbox;
+          const content = (
+            <>
+              <Icon size={20} />
+              <b>{value}</b>
+              <span>{label === "Total" ? "Total tickets" : label}</span>
+            </>
+          );
+          if (!key.endsWith("Tickets"))
+            return (
+              <div className="metric" key={key}>
+                {content}
+              </div>
+            );
+          const status = statuses.includes(label) ? label : "";
+          const agent = label === "Unassigned" ? "none" : "";
+          const active =
+            filter.status === status &&
+            filter.agent === agent &&
+            !filter.priority &&
+            !filter.search;
+          return (
+            <button
+              key={key}
+              className="metric"
+              aria-pressed={active}
+              onClick={() => {
+                set({ status, agent, priority: "", search: "" });
+                jump(1);
+              }}
+            >
+              {content}
+            </button>
+          );
+        })}
       </div>
       <section>
+        <h2>
+          Ticket queue <small>({matches.length})</small>
+        </h2>
         <div className="row filters">
           <input
             type="search"
             aria-label="Search tickets"
             name="search"
+            value={filter.search}
             placeholder="Search tickets…"
             onChange={change}
           />
@@ -249,6 +301,7 @@ function Queue({ rows, stats, agents, customers, admin, open }) {
             <select
               key={i}
               name={i ? "priority" : "status"}
+              value={i ? filter.priority : filter.status}
               aria-label={i ? "Priority" : "Status"}
               onChange={change}
             >
@@ -259,7 +312,12 @@ function Queue({ rows, stats, agents, customers, admin, open }) {
             </select>
           ))}
           {admin && (
-            <select aria-label="Agent" name="agent" onChange={change}>
+            <select
+              aria-label="Agent"
+              name="agent"
+              value={filter.agent}
+              onChange={change}
+            >
               <option value="">All agents</option>
               <option value="none">Unassigned</option>
               {agents.map((a) => (
